@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WebCommerce Studio – Build Your Website at Just ₹499</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050A18;
+  --bg2:#080F22;
+  --bg3:#0C1630;
+  --card:#0E1835;
+  --card2:#111D3E;
+  --blue:#3B82F6;
+  --cyan:#22D3EE;
+  --purple:#A855F7;
+  --pink:#EC4899;
+  --text:#E8EFFF;
+  --muted:#7A8BB5;
+  --border:rgba(59,130,246,0.18);
+  --glow-blue:rgba(59,130,246,0.25);
+  --glow-purple:rgba(168,85,247,0.2);
+  --grad:linear-gradient(135deg,#3B82F6,#A855F7);
+  --grad2:linear-gradient(135deg,#22D3EE,#3B82F6);
+  --r:14px;
+  --r2:10px;
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --nav-h:70px;
+  --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul{list-style:none}
+
+/* ── UTILITY ── */
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.tag{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:99px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.3);color:var(--cyan);margin-bottom:18px}
+.section-title{font-family:var(--font-head);font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.15;letter-spacing:-0.02em}
+.section-sub{color:var(--muted);font-size:17px;max-width:560px;margin:16px auto 0;line-height:1.7}
+.text-center{text-align:center}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:99px;font-family:var(--font-head);font-weight:700;font-size:15px;cursor:pointer;border:none;transition:var(--transition);letter-spacing:.02em}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 0 32px rgba(59,130,246,0.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 40px rgba(59,130,246,0.55)}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--blue);background:rgba(59,130,246,0.08)}
+section{padding:96px 0}
+
+/* ── GRID LINES BACKGROUND ── */
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(59,130,246,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.04) 1px,transparent 1px);background-size:60px 60px}
+
+/* ── NAVBAR ── */
+nav{position:fixed;top:0;width:100%;z-index:1000;height:var(--nav-h);transition:background var(--transition),box-shadow var(--transition);backdrop-filter:blur(0)}
+nav.scrolled{background:rgba(5,10,24,0.92);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.nav-logo{font-family:var(--font-head);font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.nav-logo .dot{width:8px;height:8px;border-radius:50%;background:var(--grad);display:inline-block}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:color var(--transition);letter-spacing:.03em}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{padding:10px 24px;font-size:14px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:var(--transition)}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;width:100%;background:rgba(5,10,24,0.97);backdrop-filter:blur(20px);padding:24px;border-bottom:1px solid var(--border);flex-direction:column;gap:20px;z-index:999}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--text)}
+
+/* ── HERO ── */
+#home{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:var(--nav-h);overflow:hidden}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none}
+.hero-glow-1{width:600px;height:600px;background:rgba(59,130,246,0.15);top:-100px;left:-100px}
+.hero-glow-2{width:500px;height:500px;background:rgba(168,85,247,0.12);top:100px;right:-150px}
+.hero-glow-3{width:400px;height:400px;background:rgba(34,211,238,0.08);bottom:-50px;left:40%}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);border-radius:99px;padding:8px 18px;font-size:13px;color:var(--cyan);margin-bottom:32px;animation:fadeUp .7s ease both}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulse 2s infinite}
+.hero-title{font-family:var(--font-head);font-size:clamp(38px,6vw,72px);font-weight:800;line-height:1.08;letter-spacing:-0.03em;animation:fadeUp .7s .1s ease both}
+.hero-title em{font-style:normal;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:20px;color:var(--muted);margin:24px 0 40px;font-weight:300;animation:fadeUp .7s .2s ease both}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .7s .3s ease both}
+.hero-stats{display:flex;gap:40px;margin-top:64px;animation:fadeUp .7s .4s ease both;flex-wrap:wrap}
+.hero-stat .num{font-family:var(--font-head);font-size:32px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stat .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+.hero-visual{position:absolute;right:-40px;bottom:0;width:50%;max-width:600px;z-index:0;opacity:0.06;pointer-events:none}
+.code-rain{position:absolute;top:0;right:0;width:50%;height:100%;z-index:0;overflow:hidden}
+
+/* ── SERVICES ── */
+#services{background:var(--bg2)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:56px}
+.service-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px 28px;transition:var(--transition);position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity var(--transition);border-radius:var(--r)}
+.service-card:hover{transform:translateY(-6px);border-color:rgba(59,130,246,0.4);box-shadow:0 16px 48px rgba(59,130,246,0.15)}
+.service-card:hover::before{opacity:0.05}
+.service-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px;position:relative;z-index:1}
+.si-blue{background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.25)}
+.si-purple{background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.25)}
+.si-cyan{background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.25)}
+.si-pink{background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.25)}
+.service-card h3{font-family:var(--font-head);font-size:20px;font-weight:700;margin-bottom:10px;position:relative;z-index:1}
+.service-card p{color:var(--muted);font-size:14.5px;line-height:1.65;position:relative;z-index:1}
+.service-tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:500;color:var(--cyan);background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.2);border-radius:99px;padding:4px 12px;position:relative;z-index:1}
+
+/* ── PRICING ── */
+#pricing{}
+.pricing-header{text-align:center}
+.pricing-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:56px}
+.pricing-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:36px 32px;transition:var(--transition);position:relative;overflow:hidden}
+.pricing-card.featured{border-color:rgba(168,85,247,0.5);background:linear-gradient(145deg,#0E1835,#151F45)}
+.pricing-card.featured::after{content:'Most Popular';position:absolute;top:20px;right:20px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pricing-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(59,130,246,0.12)}
+.tier-dot{width:12px;height:12px;border-radius:50%;margin-bottom:12px}
+.td-green{background:#22C55E}
+.td-yellow{background:#EAB308}
+.td-red{background:#EF4444}
+.pricing-card .tier-name{font-family:var(--font-head);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pricing-card .tier-head{font-family:var(--font-head);font-size:28px;font-weight:800;margin-bottom:24px;line-height:1.2}
+.pricing-list{display:flex;flex-direction:column;gap:14px}
+.pricing-list li{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.pricing-list li:last-child{border-bottom:none;padding-bottom:0}
+.pricing-list .item-name{color:var(--muted)}
+.pricing-list .item-price{font-weight:600;font-family:var(--font-head);color:var(--text)}
+.pricing-cta{margin-top:28px;width:100%;justify-content:center}
+
+/* ── PORTFOLIO ── */
+#portfolio{background:var(--bg2)}
+.portfolio-wrapper{position:relative;margin-top:56px}
+.portfolio-track{display:flex;gap:24px;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.portfolio-slide{min-width:calc(33.33% - 16px);background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:var(--transition)}
+.portfolio-slide:hover{transform:translateY(-4px);border-color:rgba(59,130,246,0.35)}
+.portfolio-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;overflow:hidden}
+.pt-1{background:linear-gradient(135deg,#0f2044,#1a3a6e)}
+.pt-2{background:linear-gradient(135deg,#1a0f44,#3a1a6e)}
+.pt-3{background:linear-gradient(135deg,#0f3a2a,#1a6e4a)}
+.pt-4{background:linear-gradient(135deg,#3a0f2a,#6e1a4a)}
+.pt-5{background:linear-gradient(135deg,#2a2a0f,#6e6e1a)}
+.portfolio-thumb .browser-chrome{position:absolute;top:12px;left:12px;right:12px;height:24px;background:rgba(255,255,255,0.06);border-radius:6px;display:flex;align-items:center;gap:5px;padding:0 10px}
+.browser-dot{width:6px;height:6px;border-radius:50%}
+.bd1{background:#FF5F57}.bd2{background:#FFBD2E}.bd3{background:#28C840}
+.portfolio-thumb .site-preview{margin-top:36px;width:90%;margin-left:5%;border-radius:4px;overflow:hidden}
+.portfolio-info{padding:20px 22px}
+.portfolio-info h3{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:6px}
+.portfolio-info p{color:var(--muted);font-size:13.5px}
+.portfolio-info .p-tag{margin-top:10px;display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;color:var(--cyan);background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.2)}
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:32px}
+.slider-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:var(--transition)}
+.slider-btn:hover{border-color:var(--blue);background:rgba(59,130,246,0.1);color:var(--blue)}
+.slider-dots{display:flex;gap:8px}
+.slider-dot{width:8px;height:8px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:var(--transition);padding:0}
+.slider-dot.active{background:var(--blue);width:24px;border-radius:4px}
+.portfolio-overflow{overflow:hidden;border-radius:var(--r)}
+
+/* ── WHY US ── */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:56px}
+.why-card{padding:30px 26px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);transition:var(--transition);text-align:center}
+.why-card:hover{transform:translateY(-4px);border-color:rgba(168,85,247,0.4);box-shadow:0 12px 40px rgba(168,85,247,0.1)}
+.why-icon{width:64px;height:64px;border-radius:50%;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px}
+.why-card h3{font-family:var(--font-head);font-size:18px;font-weight:700;margin-bottom:8px}
+.why-card p{color:var(--muted);font-size:14px}
+
+/* ── OFFER ── */
+#offer{background:var(--bg2);padding:80px 0}
+.offer-box{background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(168,85,247,0.1));border:1px solid rgba(168,85,247,0.3);border-radius:var(--r);padding:56px 48px;text-align:center;position:relative;overflow:hidden}
+.offer-box::before{content:'';position:absolute;inset:-2px;background:var(--grad);border-radius:calc(var(--r) + 2px);z-index:-1;opacity:0.5;filter:blur(1px)}
+.offer-box::after{content:'';position:absolute;inset:1px;background:linear-gradient(135deg,#0b1528,#12193a);border-radius:calc(var(--r) - 1px);z-index:-1}
+.offer-fire{font-size:56px;margin-bottom:16px;animation:bounce 2s infinite}
+.offer-title{font-family:var(--font-head);font-size:clamp(28px,4vw,48px);font-weight:800;margin-bottom:12px}
+.offer-sub{color:var(--muted);font-size:17px;max-width:480px;margin:0 auto 32px}
+.offer-spots{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.spot{width:40px;height:40px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:13px}
+.spot.taken{background:rgba(255,255,255,0.08);border:1px solid var(--border);color:var(--muted)}
+
+/* ── CONTACT ── */
+#contact{}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;margin-top:56px;align-items:start}
+.contact-info{}
+.contact-info h2{font-family:var(--font-head);font-size:32px;font-weight:800;margin-bottom:16px}
+.contact-info p{color:var(--muted);font-size:16px;line-height:1.75;margin-bottom:36px}
+.contact-item{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);transition:var(--transition)}
+.contact-item:hover{border-color:rgba(59,130,246,0.35)}
+.ci-icon{width:44px;height:44px;border-radius:10px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ci-label{font-size:12px;color:var(--muted);margin-bottom:2px}
+.ci-val{font-weight:500;font-size:14.5px}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:36px 32px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.form-group input,.form-group textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:12px 16px;color:var(--text);font-family:var(--font-body);font-size:15px;transition:border-color var(--transition),box-shadow var(--transition);resize:none;outline:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted)}
+.form-group input:focus,.form-group textarea:focus{border-color:rgba(59,130,246,0.5);box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+.form-group.error input,.form-group.error textarea{border-color:rgba(239,68,68,0.6)}
+.form-error{color:#F87171;font-size:12px;margin-top:5px;display:none}
+.form-group.error .form-error{display:block}
+.form-success{display:none;text-align:center;padding:20px;color:#4ADE80;font-weight:500}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 0 32px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand .nav-logo{margin-bottom:16px}
+.footer-brand p{color:var(--muted);font-size:14px;line-height:1.75;max-width:280px}
+.footer-col h4{font-family:var(--font-head);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.footer-col ul{display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:var(--muted);font-size:14px;transition:color var(--transition)}
+.footer-col ul li a:hover{color:var(--cyan)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap;gap:16px}
+.footer-copy{color:var(--muted);font-size:13px}
+.social-links{display:flex;gap:10px}
+.social-link{width:36px;height:36px;border-radius:9px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;transition:var(--transition)}
+.social-link:hover{border-color:var(--blue);background:rgba(59,130,246,0.1);transform:translateY(-2px)}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,0.6)}50%{box-shadow:0 0 0 8px rgba(34,211,238,0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}33%{transform:translateY(-12px) rotate(2deg)}66%{transform:translateY(5px) rotate(-1deg)}}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+  .portfolio-slide{min-width:calc(50% - 12px)}
+}
+@media(max-width:600px){
+  section{padding:64px 0}
+  .portfolio-slide{min-width:calc(100% - 0px)}
+  .footer-top{grid-template-columns:1fr}
+  .offer-box{padding:36px 24px}
+  .contact-form{padding:24px 20px}
+  .hero-stats{gap:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="nav-logo"><span class="dot"></span> WebCommerce Studio</a>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-primary nav-cta">Get Started</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-glow hero-glow-3"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">✦ India's Most Affordable Web Studio</div>
+      <h1 class="hero-title">Build Your <em>Website</em><br/>at Just ₹499 🚀</h1>
+      <p class="hero-sub"><strong>Affordable</strong> &nbsp;•&nbsp; <strong>Professional</strong> &nbsp;•&nbsp; <strong>Fast Delivery</strong></p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Get Started &rarr;</a>
+        <a href="#pricing" class="btn btn-outline">View Pricing</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">50+</div><div class="lbl">Projects Delivered</div></div>
+        <div class="hero-stat"><div class="num">₹499</div><div class="lbl">Starting Price</div></div>
+        <div class="hero-stat"><div class="num">48h</div><div class="lbl">Fast Delivery</div></div>
+        <div class="hero-stat"><div class="num">24/7</div><div class="lbl">Support</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="tag">What We Build</span>
+      <h2 class="section-title">Our <span class="grad-text">Services</span></h2>
+      <p class="section-sub">From simple landing pages to full-stack web apps — we build everything your business needs.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon si-blue">🏢</div>
+        <h3>Business Website</h3>
+        <p>Professional websites that establish your brand online and convert visitors into customers with clean, modern design.</p>
+        <span class="service-tag">From ₹5,000</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.1s">
+        <div class="service-icon si-purple">🛒</div>
+        <h3>E-commerce Website</h3>
+        <p>Fully functional online stores with cart, payment gateway integration, product management, and order tracking.</p>
+        <span class="service-tag">From ₹10,000</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.2s">
+        <div class="service-icon si-cyan">🎨</div>
+        <h3>Portfolio Website</h3>
+        <p>Stunning personal portfolios to showcase your work, skills, and achievements to potential clients or employers.</p>
+        <span class="service-tag">From ₹1,499</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.3s">
+        <div class="service-icon si-pink">🚀</div>
+        <h3>Landing Page</h3>
+        <p>High-converting single-page websites designed to capture leads, promote products, or launch campaigns fast.</p>
+        <span class="service-tag">From ₹999</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="tag">Transparent Pricing</span>
+      <h2 class="section-title">Choose Your <span class="grad-text">Plan</span></h2>
+      <p class="section-sub">No hidden fees. No surprises. Just honest pricing that works for every budget.</p>
+    </div>
+    <div class="pricing-tiers">
+      <div class="pricing-card reveal">
+        <div class="tier-dot td-green"></div>
+        <div class="tier-name">Beginner</div>
+        <div class="tier-head">Starting at <span class="grad-text">₹999</span></div>
+        <ul class="pricing-list">
+          <li><span class="item-name">Basic Website</span><span class="item-price">₹999 – ₹2,999</span></li>
+          <li><span class="item-name">Portfolio Website</span><span class="item-price">₹1,499 – ₹3,999</span></li>
+          <li><span class="item-name">Landing Page</span><span class="item-price">₹999</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-outline pricing-cta">Get Started</a>
+      </div>
+      <div class="pricing-card featured reveal" style="transition-delay:.1s">
+        <div class="tier-dot td-yellow"></div>
+        <div class="tier-name">Intermediate</div>
+        <div class="tier-head">Starting at <span class="grad-text">₹5,000</span></div>
+        <ul class="pricing-list">
+          <li><span class="item-name">Business Website</span><span class="item-price">₹5,000 – ₹10,000</span></li>
+          <li><span class="item-name">E-commerce Website</span><span class="item-price">₹10,000 – ₹25,000</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary pricing-cta">Get Started</a>
+      </div>
+      <div class="pricing-card reveal" style="transition-delay:.2s">
+        <div class="tier-dot td-red"></div>
+        <div class="tier-name">Advanced</div>
+        <div class="tier-head">Starting at <span class="grad-text">₹25,000</span></div>
+        <ul class="pricing-list">
+          <li><span class="item-name">Full-stack Web App</span><span class="item-price">₹25,000 – ₹80,000+</span></li>
+          <li><span class="item-name">Custom Features</span><span class="item-price">On request</span></li>
+          <li><span class="item-name">Maintenance & Support</span><span class="item-price">Included</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-outline pricing-cta">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="tag">Our Work</span>
+      <h2 class="section-title">Recent <span class="grad-text">Projects</span></h2>
+      <p class="section-sub">A glimpse of what we've built for our clients across various industries.</p>
+    </div>
+    <div class="portfolio-wrapper reveal">
+      <div class="portfolio-overflow">
+        <div class="portfolio-track" id="sliderTrack">
+
+          <div class="portfolio-slide">
+            <div class="portfolio-thumb pt-1">
+              <div class="browser-chrome"><span class="browser-dot bd1"></span><span class="browser-dot bd2"></span><span class="browser-dot bd3"></span></div>
+              <div style="position:absolute;bottom:20px;left:20px;right:20px">
+                <div style="background:rgba(255,255,255,0.1);height:12px;border-radius:4px;margin-bottom:6px"></div>
+                <div style="background:rgba(255,255,255,0.06);height:8px;border-radius:4px;width:70%"></div>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>TechStar Solutions</h3>
+              <p>Corporate website with service showcase and lead capture forms.</p>
+              <span class="p-tag">Business Website</span>
+            </div>
+          </div>
+
+          <div class="portfolio-slide">
+            <div class="portfolio-thumb pt-2">
+              <div class="browser-chrome"><span class="browser-dot bd1"></span><span class="browser-dot bd2"></span><span class="browser-dot bd3"></span></div>
+              <div style="position:absolute;bottom:20px;left:20px;right:20px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <div style="background:rgba(255,255,255,0.1);height:40px;border-radius:4px"></div>
+                <div style="background:rgba(255,255,255,0.07);height:40px;border-radius:4px"></div>
+                <div style="background:rgba(255,255,255,0.07);height:40px;border-radius:4px"></div>
+                <div style="background:rgba(255,255,255,0.1);height:40px;border-radius:4px"></div>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>ShopEasy Store</h3>
+              <p>E-commerce platform with Razorpay integration and product catalog.</p>
+              <span class="p-tag">E-commerce</span>
+            </div>
+          </div>
+
+          <div class="portfolio-slide">
+            <div class="portfolio-thumb pt-3">
+              <div class="browser-chrome"><span class="browser-dot bd1"></span><span class="browser-dot bd2"></span><span class="browser-dot bd3"></span></div>
+              <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);text-align:center">
+                <div style="width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.12);margin:0 auto 6px"></div>
+                <div style="background:rgba(255,255,255,0.1);height:8px;border-radius:4px;width:80px"></div>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Priya Designs</h3>
+              <p>Elegant portfolio for a UI/UX designer with project case studies.</p>
+              <span class="p-tag">Portfolio</span>
+            </div>
+          </div>
+
+          <div class="portfolio-slide">
+            <div class="portfolio-thumb pt-4">
+              <div class="browser-chrome"><span class="browser-dot bd1"></span><span class="browser-dot bd2"></span><span class="browser-dot bd3"></span></div>
+              <div style="position:absolute;bottom:20px;left:20px;right:20px">
+                <div style="background:rgba(255,255,255,0.12);height:40px;border-radius:6px;margin-bottom:8px;display:flex;align-items:center;padding:0 12px"><div style="background:rgba(255,255,255,0.2);height:8px;border-radius:4px;width:60%"></div></div>
+                <div style="background:rgba(236,72,153,0.4);height:28px;border-radius:99px;width:120px"></div>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>LaunchPad Pro</h3>
+              <p>High-converting SaaS landing page with animated hero and pricing.</p>
+              <span class="p-tag">Landing Page</span>
+            </div>
+          </div>
+
+          <div class="portfolio-slide">
+            <div class="portfolio-thumb pt-5">
+              <div class="browser-chrome"><span class="browser-dot bd1"></span><span class="browser-dot bd2"></span><span class="browser-dot bd3"></span></div>
+              <div style="position:absolute;bottom:16px;left:16px;right:16px;display:flex;flex-direction:column;gap:5px">
+                <div style="background:rgba(255,255,255,0.08);height:10px;border-radius:3px"></div>
+                <div style="background:rgba(255,255,255,0.05);height:8px;border-radius:3px;width:80%"></div>
+                <div style="background:rgba(255,200,0,0.25);height:8px;border-radius:3px;width:60%"></div>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>FoodieHub App</h3>
+              <p>Full-stack restaurant ordering platform with admin dashboard.</p>
+              <span class="p-tag">Web App</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" id="prevBtn">&#8592;</button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-btn" id="nextBtn">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="tag">Why Us</span>
+      <h2 class="section-title">Why Choose <span class="grad-text">WebCommerce Studio</span></h2>
+      <p class="section-sub">We're not just developers — we're your digital growth partners.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">⚡</div>
+        <h3>Fast Delivery</h3>
+        <p>Most projects delivered within 48–72 hours. We value your time as much as you do.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.1s">
+        <div class="why-icon">💰</div>
+        <h3>Affordable Pricing</h3>
+        <p>Industry-best pricing with no hidden costs. Get premium quality at startup-friendly rates.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.2s">
+        <div class="why-icon">✨</div>
+        <h3>Modern Design</h3>
+        <p>Sleek, responsive, and conversion-optimised designs that look great on every device.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.3s">
+        <div class="why-icon">🛡️</div>
+        <h3>24/7 Support</h3>
+        <p>Round-the-clock support via WhatsApp, email, and phone. We're always here for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="offer">
+  <div class="container">
+    <div class="offer-box reveal">
+      <div class="offer-fire">🔥</div>
+      <h2 class="offer-title">First 5 Clients – <span class="grad-text">FREE or Low Cost!</span></h2>
+      <p class="offer-sub">We're building our portfolio. Be among the first 5 clients and get a professional website for FREE or at a heavily discounted price.</p>
+      <div class="offer-spots">
+        <div class="spot">1</div>
+        <div class="spot">2</div>
+        <div class="spot taken">3</div>
+        <div class="spot taken">4</div>
+        <div class="spot taken">5</div>
+      </div>
+      <a href="#contact" class="btn btn-primary" style="font-size:16px;padding:16px 40px">Claim Your Spot &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="tag">Get In Touch</span>
+      <h2 class="section-title">Let's Build Something <span class="grad-text">Amazing</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <h2 class="contact-info" style="font-family:var(--font-head);font-size:28px;font-weight:800;margin-bottom:14px">Start Your Project Today</h2>
+        <p style="color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:32px">Ready to take your business online? Reach out to us and we'll get back to you within a few hours with a custom proposal.</p>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Phone / WhatsApp</div>
+            <div class="ci-val">+91 9087923641</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-val">webcommercestudio@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Location</div>
+            <div class="ci-val">Coimbatore, Tamil Nadu, India</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <div id="formSuccess" class="form-success">✅ Message sent! We'll get back to you within 24 hours.</div>
+        <div id="contactForm">
+          <div class="form-group" id="fg-name">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" placeholder="Your name"/>
+            <div class="form-error">Please enter your name.</div>
+          </div>
+          <div class="form-group" id="fg-email">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" placeholder="your@email.com"/>
+            <div class="form-error">Please enter a valid email address.</div>
+          </div>
+          <div class="form-group" id="fg-phone">
+            <label for="c-phone">Phone Number <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+            <input type="tel" id="c-phone" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+          <div class="form-group" id="fg-msg">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" rows="5" placeholder="Tell us about your project..."></textarea>
+            <div class="form-error">Please enter your message.</div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:16px" onclick="submitForm()">Send Message &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo" style="margin-bottom:14px;display:inline-flex"><span class="dot"></span> WebCommerce Studio</a>
+        <p>India's most affordable web development studio. We build beautiful, high-performing websites for businesses of all sizes.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Business Website</a></li>
+          <li><a href="#services">E-commerce</a></li>
+          <li><a href="#services">Portfolio</a></li>
+          <li><a href="#services">Landing Pages</a></li>
+          <li><a href="#services">Web Apps</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#offer">Special Offer</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 WebCommerce Studio. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">📸</a>
+        <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+        <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── NAVBAR ──
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  updateActiveNav();
+});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+function updateActiveNav() {
+  const sections = ['home','services','pricing','portfolio','contact'];
+  const navLinks = document.querySelectorAll('.nav-links a');
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 100) current = id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+// ── SLIDER ──
+const track = document.getElementById('sliderTrack');
+const dotsContainer = document.getElementById('sliderDots');
+const slides = track.querySelectorAll('.portfolio-slide');
+let current = 0;
+let slidesPerView = getSlidesPerView();
+let totalPages = Math.ceil(slides.length / slidesPerView);
+
+function getSlidesPerView() {
+  if (window.innerWidth <= 600) return 1;
+  if (window.innerWidth <= 900) return 2;
+  return 3;
+}
+
+function buildDots() {
+  dotsContainer.innerHTML = '';
+  totalPages = Math.ceil(slides.length / slidesPerView);
+  for (let i = 0; i < totalPages; i++) {
+    const d = document.createElement('button');
+    d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(d);
+  }
+}
+
+function goTo(page) {
+  slidesPerView = getSlidesPerView();
+  totalPages = Math.ceil(slides.length / slidesPerView);
+  current = Math.max(0, Math.min(page, totalPages - 1));
+  const slideWidth = slides[0].offsetWidth + 24;
+  track.style.transform = `translateX(-${current * slidesPerView * slideWidth}px)`;
+  document.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+window.addEventListener('resize', () => {
+  slidesPerView = getSlidesPerView();
+  buildDots();
+  goTo(0);
+});
+
+buildDots();
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ── FORM VALIDATION ──
+function submitForm() {
+  const name = document.getElementById('c-name');
+  const email = document.getElementById('c-email');
+  const msg = document.getElementById('c-msg');
+  let valid = true;
+
+  const nameGroup = document.getElementById('fg-name');
+  const emailGroup = document.getElementById('fg-email');
+  const msgGroup = document.getElementById('fg-msg');
+
+  nameGroup.classList.remove('error');
+  emailGroup.classList.remove('error');
+  msgGroup.classList.remove('error');
+
+  if (!name.value.trim()) { nameGroup.classList.add('error'); valid = false; }
+  if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { emailGroup.classList.add('error'); valid = false; }
+  if (!msg.value.trim()) { msgGroup.classList.add('error'); valid = false; }
+
+  if (valid) {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+}
+
+// init nav state
+updateActiveNav();
+</script>
+</body>
+</html>
